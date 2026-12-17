@@ -148,10 +148,27 @@ details[open]{border-color:var(--blue)}
 .contact h2{color:#fff}
 .contact .lead{color:#c5d7fa}
 .cgrid{display:grid;grid-template-columns:1fr;gap:0}
-form{background:var(--white);border-radius:14px;padding:24px;color:var(--ink)}
+form{background:var(--white);border-radius:20px;padding:24px;color:var(--ink)}
 label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #c5d0e4;border-radius:8px;font:inherit}
-textarea{min-height:100px;resize:vertical}
+input,select,textarea{
+  width:100%;
+  padding:12px 14px;
+  border:1px solid #c5d0e4;
+  border-radius:14px;
+  font:inherit;
+  background:#fff;
+  color:var(--ink);
+}
+textarea{
+  min-height:110px;
+  resize:none;
+  display:block;
+  -webkit-appearance:none;
+  appearance:none;
+  border-radius:14px;
+  border-bottom-right-radius:14px;
+  overflow:auto;
+}
 form .btn{margin-top:16px;width:100%}
 #fmsg{margin-top:10px;font-size:15px;color:var(--muted)}
 
