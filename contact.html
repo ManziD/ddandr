@@ -66,7 +66,8 @@ form{background:var(--white);border:1px solid var(--line);border-radius:var(--ra
 label{display:block;font-weight:700;font-size:15px;margin:14px 0 5px;color:var(--head-blue)}
 label:first-child{margin-top:0}
 input,select,textarea{width:100%;padding:11px 14px;border:1px solid #b8c4d8;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
-textarea{min-height:120px;resize:vertical}
+textarea{min-height:120px;resize:none;overflow:auto;appearance:none;-webkit-appearance:none}
+textarea::-webkit-resizer{display:none}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,111,224,.2)}
 form .btn-pill{margin-top:18px;width:100%;text-align:center;cursor:pointer;font-family:inherit}
 .form-note{font-size:14px;color:var(--ink);margin-top:14px}
