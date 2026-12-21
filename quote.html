@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a Quote | DD&amp;R</title>
+<meta name="description" content="Request a quote from DD&R for research consultancy, robotics training, web development or teacher training in Kampala, Uganda.">
+<link rel="canonical" href="https://ddandr.online/quote.html">
+<meta name="theme-color" content="#0a2455">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap');
+
+:root{
+  --navy:#0a2455;
+  --navy-2:#061a3d;
+  --head-blue:#0a3b8c;
+  --blue:#1b6fe0;
+  --blue-2:#1357b8;
+  --ink:#22252a;
+  --muted:#333842;
+  --line:#d8dee8;
+  --soft:#ffffff;
+  --bg:#f4f5f7;
+  --white:#fff;
+  --radius:14px;
+  --max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Open Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.site-header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;flex-direction:column;gap:1px;line-height:1;flex:none}
+.brand-word{font-size:22px;font-weight:800;letter-spacing:0;color:#fff}
+.brand-tag{font-size:8px;letter-spacing:1.5px;font-weight:700;color:#a9c7ff;text-transform:uppercase}
+.nav-toggle{display:none}
+.hamburger{display:none;color:#fff;font-size:26px;cursor:pointer;line-height:1;user-select:none}
+.nav-links > ul{display:flex;align-items:center;gap:26px;list-style:none}
+.nav-links > ul > li{position:relative}
+.nav-links > ul > li > a{font-size:15px;font-weight:600;color:#fff;padding:8px 0;display:inline-block}
+.nav-links > ul > li > a:hover{color:#a9c7ff}
+.nav-links > ul > li > ul{position:absolute;top:100%;left:0;background:var(--navy-2);min-width:230px;padding:10px 0;border-radius:8px;display:none;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:60}
+.nav-links > ul > li:hover > ul{display:block}
+.nav-links > ul > li > ul li a{display:block;padding:9px 18px;font-size:14px;color:#dbe6ff}
+.nav-links > ul > li > ul li a:hover{background:rgba(255,255,255,.08);color:#fff}
+.btn-pill{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid transparent;transition:background .2s,color .2s,border-color .2s;line-height:1.2}
+.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-primary:hover{background:var(--blue-2);border-color:var(--blue-2)}
+.btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn-secondary:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.feature-label{font-size:12px;letter-spacing:2px;font-weight:700;color:var(--head-blue);text-transform:uppercase;margin-bottom:12px;display:block}
+.page-header{background:var(--navy);color:#fff;padding:72px 0 64px}
+.page-header .feature-label{color:#a9c7ff}
+.page-header h1{font-size:clamp(32px,4.5vw,48px);font-weight:700;letter-spacing:0;margin-bottom:10px;color:#fff}
+.page-header p{color:#e2ecff;max-width:620px}
+.content{padding:80px 0;background:var(--bg)}
+.content.alt{background:var(--white)}
+.content h2{font-size:clamp(26px,3.2vw,36px);color:var(--head-blue);font-weight:700;letter-spacing:0;margin-bottom:14px}
+.content p{color:var(--ink);max-width:680px;margin-bottom:16px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:28px 0}
+.price-card{border:1px solid var(--line);border-top:4px solid var(--head-blue);border-radius:var(--radius);padding:26px;background:var(--white);box-shadow:0 2px 10px rgba(10,36,85,.05)}
+.price-card h3{font-size:20px;color:var(--head-blue);font-weight:700;margin-bottom:8px}
+.price-card p{font-size:15px;color:var(--ink);margin-bottom:14px}
+.price-card .price{font-weight:800;color:var(--head-blue);font-size:20px;margin-top:16px}
+.price-card .price span{color:var(--blue)}
+.price-card ul{margin:0 0 0 18px;font-size:15px;color:var(--ink)}
+.price-card li{margin-bottom:6px}
+.note{font-size:15px;color:var(--ink);margin-top:14px}
+form{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 2px 10px rgba(10,36,85,.05)}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 5px;color:var(--head-blue)}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:11px 14px;border:1px solid #b8c4d8;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,111,224,.2)}
+form .btn-pill{margin-top:18px;width:100%;text-align:center;cursor:pointer;font-family:inherit}
+.form-note{font-size:14px;color:var(--ink);margin-top:14px}
+.form-note a{color:var(--blue);font-weight:700;text-decoration:underline}
+.site-footer{background:var(--navy-2);color:#c5d5f2;padding:60px 0 30px;font-size:15px}
+.footer-brand{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-logo{font-size:26px;font-weight:800;color:#fff;letter-spacing:0}
+.footer-social{display:flex;gap:16px;align-items:center}
+.footer-social a{color:#fff;opacity:.9;display:inline-grid;place-items:center}
+.footer-social a:hover{opacity:1}
+.footer-social svg{width:22px;height:22px;fill:currentColor}
+.footer-divider{border:0;border-top:1px solid rgba(255,255,255,.14);margin:24px 0}
+.footer-main{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:32px}
+.footer-nav h2{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#fff;margin-bottom:14px;font-weight:700}
+.footer-nav ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-nav a{color:#c5d5f2;font-size:14px}
+.footer-nav a:hover{color:#fff}
+.footer-nav p{font-size:14px;color:#c5d5f2;line-height:1.7}
+.footer-contact{font-size:14px;color:#c5d5f2;display:flex;flex-direction:column;gap:8px}
+.footer-contact a{color:#a9c7ff;font-weight:600}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.footer-copy{font-size:13px;color:#9ab0d6}
+.footer-top-btn{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;text-decoration:none;display:inline-block}
+.footer-top-btn:hover{background:rgba(255,255,255,.12)}
+@media(max-width:1000px){
+  .pricing-grid{grid-template-columns:1fr}
+  .footer-main{grid-template-columns:1fr 1fr 1fr}
+}
+@media(max-width:900px){
+  .hamburger{display:block}
+  .nav-links{position:absolute;top:72px;left:0;right:0;background:var(--navy);display:none;padding:12px 24px 24px;border-top:1px solid rgba(255,255,255,.12)}
+  .nav-toggle:checked ~ .nav-links{display:block}
+  .nav-links > ul{flex-direction:column;gap:0;align-items:flex-start}
+  .nav-links > ul > li{width:100%;border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav-links > ul > li > a{padding:12px 0;display:block;width:100%}
+  .nav-links > ul > li > ul{position:static;display:block;background:transparent;box-shadow:none;padding:0 0 8px 14px;min-width:0;border-radius:0}
+  .nav-links > ul > li > ul li a{padding:6px 0;font-size:13px}
+}
+@media(max-width:600px){
+  .footer-main{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand" aria-label="DD&R home">
+      <span class="brand-word">DD&amp;R</span>
+      <span class="brand-tag">Research · Robotics · Web</span>
+    </a>
+    <input type="checkbox" id="navToggle" class="nav-toggle">
+    <label for="navToggle" class="hamburger" aria-label="Menu">&#9776;</label>
+    <nav class="nav-links" aria-label="Main">
+      <ul>
+        <li><a href="services.html">Services</a>
+          <ul>
+            <li><a href="services.html#research">Research Consultancy</a></li>
+            <li><a href="services.html#robotics">Robotics Training</a></li>
+            <li><a href="services.html#web">Web Development</a></li>
+            <li><a href="services.html#teacher">Teacher Training</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html#serve">Who We Serve</a>
+          <ul>
+            <li><a href="about.html#schools">Schools</a></li>
+            <li><a href="about.html#students">Students</a></li>
+            <li><a href="about.html#ngos">NGOs</a></li>
+            <li><a href="about.html#business">Small Businesses</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="quote.html">Request a Quote</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-header">
+    <div class="wrap">
+      <span class="feature-label">Quote</span>
+      <h1>Request a Quote</h1>
+      <p>Tell us what you need. We reply the same day.</p>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="wrap">
+      <span class="feature-label">Pricing</span>
+      <h2>Packages and Pricing</h2>
+      <p>Clear packages to start with. We can change any of them to fit your budget.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Research Consultancy</h3>
+          <p>For students, schools, NGOs and businesses.</p>
+          <ul>
+            <li>Research proposals</li>
+            <li>Data collection</li>
+            <li>SPSS and Excel analysis</li>
+            <li>Report support</li>
+          </ul>
+          <div class="price">From <span>UGX 400,000</span></div>
+        </div>
+        <div class="price-card">
+          <h3>Robotics Training</h3>
+          <p>For primary and secondary schools.</p>
+          <ul>
+            <li>School clubs</li>
+            <li>Holiday bootcamps</li>
+            <li>STEM lessons</li>
+            <li>Teacher training</li>
+          </ul>
+          <div class="price">From <span>UGX 200,000</span></div>
+        </div>
+        <div class="price-card">
+          <h3>Web Development</h3>
+          <p>For schools, businesses, churches and startups.</p>
+          <ul>
+            <li>Business and school sites</li>
+            <li>Church websites</li>
+            <li>Portfolios</li>
+            <li>Online shops</li>
+          </ul>
+          <div class="price">From <span>UGX 300,000</span></div>
+        </div>
+      </div>
+      <p class="note">Domain name and hosting are paid separately. We will explain the costs before we start.</p>
+    </div>
+  </section>
+
+  <section class="content alt">
+    <div class="wrap" style="max-width:720px">
+      <span class="feature-label">Quote Form</span>
+      <h2>Tell Us What You Need</h2>
+      <p>Fill this in and we will reply with a clear plan and price.</p>
+      <form action="mailto:2100810257@std.kyu.ac.ug" method="post" enctype="text/plain">
+        <label for="qname">Your name</label>
+        <input id="qname" name="name" required>
+        <label for="qcontact">Phone or email</label>
+        <input id="qcontact" name="contact" required>
+        <label for="qservice">Service</label>
+        <select id="qservice" name="service">
+          <option>Research Consultancy</option>
+          <option>Robotics Training</option>
+          <option>Web Development</option>
+          <option>Teacher Training</option>
+          <option>Something else</option>
+        </select>
+        <label for="qbudget">Budget (optional)</label>
+        <input id="qbudget" name="budget">
+        <label for="qmessage">Details</label>
+        <textarea id="qmessage" name="details" required></textarea>
+        <button class="btn-pill btn-primary" type="submit">Send Message</button>
+        <p class="form-note">Prefer WhatsApp? <a href="https://wa.me/256784209438" target="_blank" rel="noopener">Message us directly here</a>.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">
+      <div>
+        <a href="index.html" class="footer-logo">DD&amp;R</a>
+        <div style="font-size:12px;letter-spacing:2px;color:#a9c7ff;text-transform:uppercase;font-weight:700;margin-top:4px">Build. Innovate. Transform.</div>
+      </div>
+      <div class="footer-social">
+        <a href="https://wa.me/256784209438" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.9L3 29l6.3-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.4 19.7l-.4-.2-3.7 1.2 1.2-3.6-.3-.4A10.6 10.6 0 0 1 16 5.4zm-4 5.3c-.3 0-.7.1-1 .5-.4.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.3 2.6 4.1 6.4 5.6 3.1 1.2 3.7 1 4.4.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.3-1.1c-.3-.1-.5-.2-.8.2l-1 1.2c-.2.3-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.2-2-2.6-.2-.4 0-.6.2-.8l.5-.6c.2-.2.2-.4.4-.6.1-.3.1-.5 0-.7l-1-2.4c-.3-.6-.5-.5-.8-.5z"/></svg>
+        </a>
+        <a href="tel:+256784209438" aria-label="Phone">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        </a>
+        <a href="mailto:2100810257@std.kyu.ac.ug" aria-label="Email">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3V5zm2 2v.5l7 4.5 7-4.5V7H5zm0 2.8V17h14V9.8l-7 4.5-7-4.5z"/></svg>
+        </a>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-main">
+      <div class="footer-nav">
+        <h2>Why DD&amp;R</h2>
+        <p>Based in Kampala, we help schools, students, NGOs and small businesses with research, robotics training and reliable websites.</p>
+      </div>
+      <div class="footer-nav">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#work">Our Work</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="services.html#research">Research Consultancy</a></li>
+          <li><a href="services.html#robotics">Robotics Training</a></li>
+          <li><a href="services.html#web">Web Development</a></li>
+          <li><a href="services.html#teacher">Teacher Training</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav">
+        <h2>Resources</h2>
+        <ul>
+          <li><a href="quote.html">Request a Quote</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <div>Kampala, Uganda</div>
+        <div><a href="tel:+256784209438">+256 784 209 438</a></div>
+        <div><a href="https://wa.me/256784209438" target="_blank" rel="noopener">WhatsApp</a></div>
+        <div><a href="mailto:2100810257@std.kyu.ac.ug">2100810257@std.kyu.ac.ug</a></div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 DD&amp;R. All rights reserved.</div>
+      <a class="footer-top-btn" href="#top">Back to Top</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
