@@ -162,10 +162,26 @@ a{color:inherit;text-decoration:none}
 /* Composite diagonal split media (Services feature) */
 .composite-media{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;background:var(--navy)}
 .composite-slice{position:absolute;inset:0;background-size:cover;background-position:center}
-.composite-slice.s1{background-image:url('images/research.jpg');clip-path:polygon(0 0, 33% 0, 21% 100%, 0 100%)}
-.composite-slice.s2{background-image:url('images/robotics.jpg');clip-path:polygon(32.7% 0, 57% 0, 45% 100%, 20.7% 100%)}
-.composite-slice.s3{background-image:url('images/webdev.jpg');clip-path:polygon(56.7% 0, 81% 0, 69% 100%, 44.7% 100%)}
-.composite-slice.s4{background-image:url('images/teachertraining.jpg');clip-path:polygon(80.7% 0, 100% 0, 100% 100%, 68.7% 100%)}
+.composite-slice.s1{
+  background-image:url('images/research.jpg');
+  background-size:auto 115%;
+  background-position:-100% 35%;
+  clip-path:polygon(0 0, 33% 0, 21% 100%, 0 100%);
+}
+.composite-slice.s2{
+  background-image:url('images/robotics.jpg');
+  clip-path:polygon(32.7% 0, 57% 0, 45% 100%, 20.7% 100%);
+}
+.composite-slice.s3{
+  background-image:url('images/webdev.jpg');
+  clip-path:polygon(56.7% 0, 81% 0, 69% 100%, 44.7% 100%);
+}
+.composite-slice.s4{
+  background-image:url('images/teachertraining.jpg');
+  background-size:140% auto;
+  background-position:10% 18%;
+  clip-path:polygon(80.7% 0, 100% 0, 100% 100%, 68.7% 100%);
+}
 
 /* Card grid — D&R-style horizontal landscape cards */
 .card-grid{padding:0 0 72px;background:var(--bg)}
