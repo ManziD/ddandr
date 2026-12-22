@@ -64,8 +64,51 @@ a{color:inherit;text-decoration:none}
 
 /* Hero */
 .hero{position:relative;min-height:86vh;display:flex;align-items:center;padding:110px 0 80px;background:var(--navy);color:#fff;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
-.hero .wrap{position:relative;z-index:1}
+.hero-slides{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center right;opacity:0;will-change:opacity}
+.hero-slide-1{background-image:url('images/research.jpg');animation:hs1 12s infinite}
+.hero-slide-2{background-image:url('images/robotics.jpg');animation:hs2 12s infinite}
+.hero-slide-3{background-image:url('images/webdev.jpg');animation:hs3 12s infinite}
+.hero-slide-4{background-image:url('images/teachertraining.jpg');animation:hs4 12s infinite}
+
+@keyframes hs1{
+  0%{opacity:0}
+  2%{opacity:1}
+  23%{opacity:1}
+  25%{opacity:0}
+  100%{opacity:0}
+}
+@keyframes hs2{
+  0%,23%{opacity:0}
+  25%{opacity:1}
+  48%{opacity:1}
+  50%{opacity:0}
+  100%{opacity:0}
+}
+@keyframes hs3{
+  0%,48%{opacity:0}
+  50%{opacity:1}
+  73%{opacity:1}
+  75%{opacity:0}
+  100%{opacity:0}
+}
+@keyframes hs4{
+  0%,73%{opacity:0}
+  75%{opacity:1}
+  98%{opacity:1}
+  100%{opacity:0}
+}
+
+/* Thick navy on left fading out to reveal image on right */
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,
+    rgba(6,26,61,.97) 0%,
+    rgba(6,26,61,.94) 34%,
+    rgba(6,26,61,.72) 56%,
+    rgba(6,26,61,.32) 78%,
+    rgba(6,26,61,.08) 100%);
+}
+.hero .wrap{position:relative;z-index:2}
 .hero h1{font-size:clamp(34px,5vw,58px);line-height:1.12;max-width:760px;font-weight:800;letter-spacing:0;margin-bottom:20px;color:#fff}
 .hero p{font-size:19px;max-width:620px;color:#e2ecff;margin-bottom:32px}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
@@ -182,6 +225,7 @@ a{color:inherit;text-decoration:none}
   .nav-links > ul > li > ul li a{padding:6px 0;font-size:13px}
   .feature .wrap{grid-template-columns:1fr}
   .hero{min-height:auto;padding:90px 0 64px}
+  .hero::after{background:linear-gradient(180deg,rgba(6,26,61,.92) 0%,rgba(6,26,61,.82) 60%,rgba(6,26,61,.94) 100%)}
   .card-grid{padding:0 0 48px}
   .card-grid .wrap{grid-template-columns:1fr;gap:16px}
   .photo-card{aspect-ratio:2.5/1;border-radius:18px}
@@ -238,7 +282,12 @@ a{color:inherit;text-decoration:none}
 
 <main>
   <section class="hero">
-    <div class="hero-bg" style="background-image:linear-gradient(180deg,rgba(6,26,61,.92),rgba(6,26,61,.76)),url('images/hero.jpg')"></div>
+    <div class="hero-slides" aria-hidden="true">
+      <div class="hero-slide hero-slide-1"></div>
+      <div class="hero-slide hero-slide-2"></div>
+      <div class="hero-slide hero-slide-3"></div>
+      <div class="hero-slide hero-slide-4"></div>
+    </div>
     <div class="wrap">
       <h1><span class="rotating-words"><span class="word">Research</span><span class="word">Innovation</span><span class="word">Technology</span></span> for meaningful impact.</h1>
       <p>At DD&amp;R, we simplify your research support needs. Whether you're writing a proposal, collecting data for a study, or finishing a dissertation, we provide the proposal guidance, data analysis, and report support that ensure your research is credible and ready for submission, with a sound research design, accurately analysed SPSS and Excel results, and a properly structured final report.</p>
