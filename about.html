@@ -43,7 +43,7 @@ a{color:inherit;text-decoration:none}
 .nav-links > ul > li{position:relative}
 .nav-links > ul > li > a{font-size:15px;font-weight:600;color:#fff;padding:8px 0;display:inline-block}
 .nav-links > ul > li > a:hover{color:#a9c7ff}
-.nav-links > ul > li > ul{position:absolute;top:100%;left:0;background:var(--navy-2);min-width:230px;padding:10px 0;border-radius:8px;display:none;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:60}
+.nav-links > ul > li > ul{position:absolute;top:100%;left:0;background:var(--navy-2);min-width:230px;padding:10px 0;border-radius:8px;display:none;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:60;list-style:none}
 .nav-links > ul > li:hover > ul{display:block}
 .nav-links > ul > li > ul li a{display:block;padding:9px 18px;font-size:14px;color:#dbe6ff}
 .nav-links > ul > li > ul li a:hover{background:rgba(255,255,255,.08);color:#fff}
@@ -98,13 +98,14 @@ a{color:inherit;text-decoration:none}
 }
 @media(max-width:900px){
   .hamburger{display:block}
-  .nav-links{position:absolute;top:72px;left:0;right:0;background:var(--navy);display:none;padding:12px 24px 24px;border-top:1px solid rgba(255,255,255,.12)}
+  .nav-links{position:absolute;top:72px;left:0;right:0;background:var(--navy);display:none;padding:12px 24px 24px;border-top:1px solid rgba(255,255,255,.12);max-height:calc(100vh - 72px);overflow-y:auto}
   .nav-toggle:checked ~ .nav-links{display:block}
-  .nav-links > ul{flex-direction:column;gap:0;align-items:flex-start}
-  .nav-links > ul > li{width:100%;border-bottom:1px solid rgba(255,255,255,.08)}
-  .nav-links > ul > li > a{padding:12px 0;display:block;width:100%}
-  .nav-links > ul > li > ul{position:static;display:block;background:transparent;box-shadow:none;padding:0 0 8px 14px;min-width:0;border-radius:0}
-  .nav-links > ul > li > ul li a{padding:6px 0;font-size:13px}
+  .nav-links ul{list-style:none}
+  .nav-links > ul{flex-direction:column;gap:0;align-items:stretch}
+  .nav-links > ul > li{width:100%;border-bottom:1px solid rgba(255,255,255,.08);list-style:none}
+  .nav-links > ul > li:last-child{border-bottom:0}
+  .nav-links > ul > li > a{padding:14px 0;display:block;width:100%;font-size:16px}
+  .nav-links > ul > li > ul{display:none}
   .two-col{grid-template-columns:1fr}
   .quote-grid{grid-template-columns:1fr}
   .serve-grid{grid-template-columns:1fr}
@@ -270,7 +271,7 @@ a{color:inherit;text-decoration:none}
         <div class="footer-address">Kampala, Uganda</div>
         <div class="footer-links">
           <a href="https://wa.me/256784209438" target="_blank" rel="noopener">
-            <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.9L3 29l6.3-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.4 19.7l-.4-.2-3.7 1.2 1.2-3.6-.3-.4A10.6 10.6 0 0 1 16 5.4zm-4 5.3c-.3 0-.7.1-1 .5-.4.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.3 2.6 4.1 6.4 5.6 3.1 1.2 3.7 1 4.4.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.3-1.1c-.3-.1-.5-.2-.8.2l-1 1.2c-.2.3-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.2-2-2.6-.2-.4 0-.6.2-.8l.5-.6c.2-.2.2-.4.4-.6.1-.3.1-.5 0-.7l-1-2.4c-.3-.6-.5-.5-.8-.5z"/></svg>
+            <svg viewBox="0 0 32 32"><path d="M16 3.2C9 3.2 3.3 8.9 3.3 15.9c0 2.2.6 4.4 1.7 6.3L3 29l7-1.8c1.8 1 3.9 1.5 6 1.5 7 0 12.7-5.7 12.7-12.7S23 3.2 16 3.2zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.2 1.1 1.1-4.1-.3-.4c-1-1.7-1.5-3.6-1.5-5.5 0-5.8 4.7-10.5 10.5-10.5s10.5 4.7 10.5 10.5S21.8 26.3 16 26.3zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3-.02-.5.1-.6.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2.1-.4-.03-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6 0 1.5 1.1 3 1.2 3.2.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
             WhatsApp
           </a>
           <a href="tel:+256784209438">
