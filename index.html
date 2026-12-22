@@ -71,16 +71,30 @@ a{color:inherit;text-decoration:none}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
 
 /* Rotating hero word */
-.rotating-words{display:inline-grid;vertical-align:bottom;overflow:hidden}
-.rotating-words .word{grid-area:1/1;opacity:0;animation:wordFade 9s infinite}
-.rotating-words .word:nth-child(1){animation-delay:0s}
-.rotating-words .word:nth-child(2){animation-delay:3s}
-.rotating-words .word:nth-child(3){animation-delay:6s}
-@keyframes wordFade{
+.rotating-words{display:inline-grid;vertical-align:bottom}
+.rotating-words .word{grid-area:1/1;opacity:0}
+.rotating-words .word:nth-child(1){animation:k1 9s infinite}
+.rotating-words .word:nth-child(2){animation:k2 9s infinite}
+.rotating-words .word:nth-child(3){animation:k3 9s infinite}
+@keyframes k1{
   0%{opacity:0}
-  3%{opacity:1}
-  30%{opacity:1}
+  2%{opacity:1}
+  31%{opacity:1}
   33%{opacity:0}
+  100%{opacity:0}
+}
+@keyframes k2{
+  0%,31%{opacity:0}
+  33%{opacity:1}
+  64%{opacity:1}
+  66%{opacity:0}
+  100%{opacity:0}
+}
+@keyframes k3{
+  0%,64%{opacity:0}
+  66%{opacity:1}
+  97%{opacity:1}
+  99%{opacity:0}
   100%{opacity:0}
 }
 
@@ -175,10 +189,6 @@ a{color:inherit;text-decoration:none}
   .footer-main{grid-template-columns:1fr 1fr}
   .photo-card{aspect-ratio:4/3}
 }
-@media(prefers-reduced-motion:reduce){
-  .rotating-words .word{animation:none;opacity:0}
-  .rotating-words .word:nth-child(1){opacity:1}
-}
 </style>
 </head>
 <body id="top">
@@ -229,7 +239,7 @@ a{color:inherit;text-decoration:none}
     <div class="hero-bg" style="background-image:linear-gradient(180deg,rgba(6,26,61,.92),rgba(6,26,61,.76)),url('images/hero.jpg')"></div>
     <div class="wrap">
       <h1><span class="rotating-words"><span class="word">Research</span><span class="word">Innovation</span><span class="word">Technology</span></span> for meaningful impact.</h1>
-      <p>At DD&R, we simplify your research support needs. Whether you're writing a proposal, collecting data for a study, or finishing a dissertation, we provide the proposal guidance, data analysis, and report support that ensure your research is credible and ready for submission, with a sound research design, accurately analysed SPSS and Excel results, and a properly structured final report.</p>
+      <p>At DD&amp;R, we simplify your research support needs. Whether you're writing a proposal, collecting data for a study, or finishing a dissertation, we provide the proposal guidance, data analysis, and report support that ensure your research is credible and ready for submission, with a sound research design, accurately analysed SPSS and Excel results, and a properly structured final report.</p>
       <div class="hero-actions">
         <a href="quote.html" class="btn-pill btn-primary">Request a Quote</a>
         <a href="services.html" class="btn-pill btn-secondary">Explore Services</a>
