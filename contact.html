@@ -180,7 +180,7 @@ form .btn-pill{margin-top:18px;width:100%;text-align:center;cursor:pointer;font-
           </div>
         </div>
         <div>
-          <form action="mailto:2100810257@std.kyu.ac.ug" method="post" enctype="text/plain">
+          <form id="contactForm">
             <label for="name">Your name</label>
             <input id="name" name="name" required>
             <label for="contact">Phone or email</label>
@@ -196,7 +196,7 @@ form .btn-pill{margin-top:18px;width:100%;text-align:center;cursor:pointer;font-
             <label for="message">Your message</label>
             <textarea id="message" name="message" required></textarea>
             <button class="btn-pill btn-primary" type="submit">Send Message</button>
-            <p class="form-note">Prefer WhatsApp? <a href="https://wa.me/256784209438" target="_blank" rel="noopener">Message us directly here</a>.</p>
+            <p class="form-note">Prefer email? <a href="mailto:2100810257@std.kyu.ac.ug">Email us directly here</a>.</p>
           </form>
         </div>
       </div>
@@ -268,5 +268,16 @@ form .btn-pill{margin-top:18px;width:100%;text-align:center;cursor:pointer;font-
   </div>
 </footer>
 
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('name').value.trim();
+  var contact = document.getElementById('contact').value.trim();
+  var service = document.getElementById('service').value;
+  var message = document.getElementById('message').value.trim();
+  var text = "Hello, my name is " + name + ", you can reach out to me by " + contact + " I need help with " + service + "\n\n" + message;
+  window.open("https://wa.me/256784209438?text=" + encodeURIComponent(text), "_blank");
+});
+</script>
 </body>
 </html>
