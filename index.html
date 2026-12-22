@@ -116,16 +116,17 @@ a{color:inherit;text-decoration:none}
 .feature-media{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,var(--navy),var(--head-blue));position:relative}
 .feature-media-img{position:absolute;inset:0;background-size:cover;background-position:center}
 
-/* Card grid */
-.card-grid{padding:0 0 80px;background:var(--bg)}
+/* Card grid — D&R-style horizontal landscape cards */
+.card-grid{padding:0 0 72px;background:var(--bg)}
 .card-grid.alt{background:var(--white)}
 .card-grid .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.photo-card{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;display:flex;align-items:flex-end;background:linear-gradient(135deg,var(--navy),var(--head-blue));color:#fff;isolation:isolate;transition:transform .25s}
-.photo-card:hover{transform:translateY(-4px)}
+.photo-card{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:2.2/1;display:flex;align-items:flex-end;background:linear-gradient(135deg,var(--navy),var(--head-blue));color:#fff;isolation:isolate;box-shadow:0 8px 20px rgba(6,26,61,.18);transition:transform .25s,box-shadow .25s}
+.photo-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(6,26,61,.26)}
 .photo-card-img{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
-.photo-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(6,26,61,.90));z-index:1}
-.photo-card h2{position:relative;z-index:2;padding:22px;font-size:19px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;line-height:1.25}
-.arrow{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--navy);flex:none}
+.photo-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,61,.05) 25%,rgba(6,26,61,.86) 100%);z-index:1}
+.photo-card h2{position:relative;z-index:2;padding:14px 16px;font-size:16px;font-weight:700;color:#fff;display:flex;align-items:center;gap:7px;line-height:1.2;white-space:nowrap}
+.arrow{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--navy);flex:none}
+.arrow svg{width:11px;height:11px}
 
 /* Divider */
 .divider{border:0;border-top:1px solid var(--line);max-width:var(--max);margin:0 auto}
@@ -183,8 +184,8 @@ a{color:inherit;text-decoration:none}
   .hero{min-height:auto;padding:90px 0 64px}
   .card-grid{padding:0 0 48px}
   .card-grid .wrap{grid-template-columns:1fr;gap:16px}
-  .photo-card{aspect-ratio:2.7/1;border-radius:18px;box-shadow:0 8px 20px rgba(6,26,61,.22)}
-  .photo-card h2{padding:16px 20px;font-size:20px}
+  .photo-card{aspect-ratio:2.5/1;border-radius:18px}
+  .photo-card h2{padding:16px 18px;font-size:18px;white-space:normal}
 }
 @media(max-width:600px){
   .quals-grid{grid-template-columns:1fr}
@@ -266,19 +267,19 @@ a{color:inherit;text-decoration:none}
     <div class="wrap">
       <a class="photo-card" href="services.html#research">
         <div class="photo-card-img" style="background-image:url('images/research.jpg')"></div>
-        <h2>Research Consultancy <span class="arrow" aria-hidden="true"><svg width="12" height="12"><use href="#arrow"/></svg></span></h2>
+        <h2>Research Consultancy <span class="arrow" aria-hidden="true"><svg><use href="#arrow"/></svg></span></h2>
       </a>
       <a class="photo-card" href="services.html#robotics">
         <div class="photo-card-img" style="background-image:url('images/robotics.jpg')"></div>
-        <h2>Robotics Training <span class="arrow" aria-hidden="true"><svg width="12" height="12"><use href="#arrow"/></svg></span></h2>
+        <h2>Robotics Training <span class="arrow" aria-hidden="true"><svg><use href="#arrow"/></svg></span></h2>
       </a>
       <a class="photo-card" href="services.html#web">
         <div class="photo-card-img" style="background-image:url('images/webdev.jpg')"></div>
-        <h2>Web Development <span class="arrow" aria-hidden="true"><svg width="12" height="12"><use href="#arrow"/></svg></span></h2>
+        <h2>Web Development <span class="arrow" aria-hidden="true"><svg><use href="#arrow"/></svg></span></h2>
       </a>
       <a class="photo-card" href="services.html#teacher">
         <div class="photo-card-img" style="background-image:url('images/teachertraining.jpg')"></div>
-        <h2>Teacher Training <span class="arrow" aria-hidden="true"><svg width="12" height="12"><use href="#arrow"/></svg></span></h2>
+        <h2>Teacher Training <span class="arrow" aria-hidden="true"><svg><use href="#arrow"/></svg></span></h2>
       </a>
     </div>
   </section>
@@ -303,19 +304,19 @@ a{color:inherit;text-decoration:none}
     <div class="wrap">
       <a class="photo-card" href="about.html#schools">
         <div class="photo-card-img" style="background-image:url('images/card-schools.jpg')"></div>
-        <h2>Schools <span class="arrow" aria-hidden="true"><svg width="12" height="12"><use href="#arrow"/></svg></span></h2>
+        <h2>Schools <span class="arrow" aria-hidden="true"><svg><use href="#arrow"/></svg></span></h2>
       </a>
       <a class="photo-card" href="about.html#students">
         <div class="photo-card-img" style="background-image:url('images/card-students.jpg')"></div>
-        <h2>Students <span class="arrow" aria-hidden="true"><svg width="12" height="12"><use href="#arrow"/></svg></span></h2>
+        <h2>Students <span class="arrow" aria-hidden="true"><svg><use href="#arrow"/></svg></span></h2>
       </a>
       <a class="photo-card" href="about.html#ngos">
         <div class="photo-card-img" style="background-image:url('images/card-ngos.jpg')"></div>
-        <h2>NGOs <span class="arrow" aria-hidden="true"><svg width="12" height="12"><use href="#arrow"/></svg></span></h2>
+        <h2>NGOs <span class="arrow" aria-hidden="true"><svg><use href="#arrow"/></svg></span></h2>
       </a>
       <a class="photo-card" href="about.html#business">
         <div class="photo-card-img" style="background-image:url('images/card-business.jpg')"></div>
-        <h2>Small Businesses <span class="arrow" aria-hidden="true"><svg width="12" height="12"><use href="#arrow"/></svg></span></h2>
+        <h2>Small Businesses <span class="arrow" aria-hidden="true"><svg><use href="#arrow"/></svg></span></h2>
       </a>
     </div>
   </section>
