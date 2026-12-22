@@ -70,32 +70,31 @@ a{color:inherit;text-decoration:none}
 .hero p{font-size:19px;max-width:620px;color:#e2ecff;margin-bottom:32px}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
 
-/* Rotating hero word */
-.rotating-words{display:inline-grid;vertical-align:bottom}
-.rotating-words .word{grid-area:1/1;opacity:0}
-.rotating-words .word:nth-child(1){animation:k1 9s infinite}
-.rotating-words .word:nth-child(2){animation:k2 9s infinite}
-.rotating-words .word:nth-child(3){animation:k3 9s infinite}
-@keyframes k1{
-  0%{opacity:0}
-  2%{opacity:1}
-  31%{opacity:1}
-  33%{opacity:0}
-  100%{opacity:0}
+/* Rotating hero word — 2s per word, 6s cycle */
+.rotating-words{display:inline-grid;vertical-align:bottom;overflow:hidden}
+.rotating-words .word{grid-area:1/1;opacity:0;transform:translateY(.5em);will-change:transform,opacity}
+.rotating-words .word:nth-child(1){animation:w1 6s infinite}
+.rotating-words .word:nth-child(2){animation:w2 6s infinite}
+.rotating-words .word:nth-child(3){animation:w3 6s infinite}
+@keyframes w1{
+  0%{opacity:0;transform:translateY(.5em)}
+  5%{opacity:1;transform:translateY(0)}
+  27%{opacity:1;transform:translateY(0)}
+  33.33%{opacity:0;transform:translateY(.5em)}
+  100%{opacity:0;transform:translateY(.5em)}
 }
-@keyframes k2{
-  0%,31%{opacity:0}
-  33%{opacity:1}
-  64%{opacity:1}
-  66%{opacity:0}
-  100%{opacity:0}
+@keyframes w2{
+  0%,33.33%{opacity:0;transform:translateY(.5em)}
+  38.33%{opacity:1;transform:translateY(0)}
+  60%{opacity:1;transform:translateY(0)}
+  66.66%{opacity:0;transform:translateY(.5em)}
+  100%{opacity:0;transform:translateY(.5em)}
 }
-@keyframes k3{
-  0%,64%{opacity:0}
-  66%{opacity:1}
-  97%{opacity:1}
-  99%{opacity:0}
-  100%{opacity:0}
+@keyframes w3{
+  0%,66.66%{opacity:0;transform:translateY(.5em)}
+  71.66%{opacity:1;transform:translateY(0)}
+  93.33%{opacity:1;transform:translateY(0)}
+  100%{opacity:0;transform:translateY(.5em)}
 }
 
 /* Buttons */
