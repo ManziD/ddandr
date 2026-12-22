@@ -159,6 +159,14 @@ a{color:inherit;text-decoration:none}
 .feature-media{border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy),var(--head-blue));position:relative}
 .feature-media-img{position:absolute;inset:0;background-size:cover;background-position:center}
 
+/* Composite diagonal split media (Services feature) */
+.composite-media{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;background:var(--navy)}
+.composite-slice{position:absolute;inset:0;background-size:cover;background-position:center}
+.composite-slice.s1{background-image:url('images/research.jpg');clip-path:polygon(0 0, 33% 0, 21% 100%, 0 100%)}
+.composite-slice.s2{background-image:url('images/robotics.jpg');clip-path:polygon(32.7% 0, 57% 0, 45% 100%, 20.7% 100%)}
+.composite-slice.s3{background-image:url('images/webdev.jpg');clip-path:polygon(56.7% 0, 81% 0, 69% 100%, 44.7% 100%)}
+.composite-slice.s4{background-image:url('images/teachertraining.jpg');clip-path:polygon(80.7% 0, 100% 0, 100% 100%, 68.7% 100%)}
+
 /* Card grid — D&R-style horizontal landscape cards */
 .card-grid{padding:0 0 72px;background:var(--bg)}
 .card-grid.alt{background:var(--white)}
@@ -306,8 +314,11 @@ a{color:inherit;text-decoration:none}
         <p>Research support, robotics training and reliable websites for schools, NGOs and small businesses. All by one big team of experts.</p>
         <a href="services.html" class="btn-pill btn-primary">Learn More</a>
       </div>
-      <div class="feature-media" role="img" aria-label="DD&R services">
-        <div class="feature-media-img" style="background-image:url('images/feature-services.jpg')"></div>
+      <div class="composite-media" role="img" aria-label="DD&R services composite">
+        <div class="composite-slice s1"></div>
+        <div class="composite-slice s2"></div>
+        <div class="composite-slice s3"></div>
+        <div class="composite-slice s4"></div>
       </div>
     </div>
   </section>
