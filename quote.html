@@ -98,7 +98,8 @@ input,select,textarea{width:100%;padding:11px 14px;border:1px solid #b8c4d8;bord
 textarea{min-height:120px;resize:none;overflow:auto;appearance:none;-webkit-appearance:none}
 textarea::-webkit-resizer{display:none}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,111,224,.2)}
-form .btn-pill{margin-top:18px;width:100%;text-align:center;cursor:pointer;font-family:inherit}
+form .btn-pill{margin-top:18px;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;font-family:inherit}
+form .btn-pill svg{width:20px;height:20px;fill:currentColor;flex:none}
 .form-note{font-size:14px;color:var(--ink);margin-top:14px}
 .form-note a{color:var(--blue);font-weight:700;text-decoration:underline}
 
@@ -231,7 +232,7 @@ form .btn-pill{margin-top:18px;width:100%;text-align:center;cursor:pointer;font-
       <span class="feature-label">Quote Form</span>
       <h2>Tell Us What You Need</h2>
       <p>Fill this in and we will reply with a clear plan and price.</p>
-      <form action="mailto:info@ddandr.online" method="post" enctype="text/plain">
+      <form id="quoteForm">
         <label for="qname">Your name</label>
         <input id="qname" name="name" required>
         <label for="qcontact">Phone or email</label>
@@ -248,8 +249,11 @@ form .btn-pill{margin-top:18px;width:100%;text-align:center;cursor:pointer;font-
         <input id="qbudget" name="budget">
         <label for="qmessage">Details</label>
         <textarea id="qmessage" name="details" required></textarea>
-        <button class="btn-pill btn-primary" type="submit">Send Message</button>
-        <p class="form-note">Prefer WhatsApp? <a href="https://wa.me/256784209438" target="_blank" rel="noopener">Message us directly here</a>.</p>
+        <button class="btn-pill btn-primary" type="submit">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2C9 3.2 3.3 8.9 3.3 15.9c0 2.2.6 4.4 1.7 6.3L3 29l7-1.8c1.8 1 3.9 1.5 6 1.5 7 0 12.7-5.7 12.7-12.7S23 3.2 16 3.2zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.2 1.1 1.1-4.1-.3-.4c-1-1.7-1.5-3.6-1.5-5.5 0-5.8 4.7-10.5 10.5-10.5s10.5 4.7 10.5 10.5S21.8 26.3 16 26.3zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3-.02-.5.1-.6.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2.1-.4-.03-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6 0 1.5 1.1 3 1.2 3.2.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
+          Send Message
+        </button>
+        <p class="form-note">Prefer email? <a href="mailto:info@ddandr.online">Email us directly here</a>.</p>
       </form>
     </div>
   </section>
@@ -319,5 +323,17 @@ form .btn-pill{margin-top:18px;width:100%;text-align:center;cursor:pointer;font-
   </div>
 </footer>
 
+<script>
+document.getElementById('quoteForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('qname').value.trim();
+  var contact = document.getElementById('qcontact').value.trim();
+  var service = document.getElementById('qservice').value;
+  var budget = document.getElementById('qbudget').value.trim();
+  var message = document.getElementById('qmessage').value.trim();
+  var text = "Hello, my name is " + name + ", you can reach out to me by " + contact + " I need help with " + service + (budget ? " (Budget: " + budget + ")" : "") + "\n\n" + message;
+  window.open("https://wa.me/256784209438?text=" + encodeURIComponent(text), "_blank");
+});
+</script>
 </body>
 </html>
