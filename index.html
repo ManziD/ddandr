@@ -11,9 +11,9 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="favicon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DD&R Solutions">
+<meta property="og:site_name" content="DD&amp;R Solutions">
 <meta property="og:url" content="https://ddandr.online/">
-<meta property="og:title" content="DD&R | Research. Robotics. Web. Kampala, Uganda">
+<meta property="og:title" content="DD&amp;R | Research. Robotics. Web. Kampala, Uganda">
 <meta property="og:description" content="DD&R in Kampala helps schools, students, NGOs and small businesses with research support, robotics training and affordable websites.">
 <meta property="og:image" content="https://ddandr.online/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -309,16 +309,53 @@ a{color:inherit;text-decoration:none}
 /* Divider */
 .divider{border:0;border-top:1px solid var(--line);max-width:var(--max);margin:0 auto}
 
-/* Quals */
+/* Why DD&R — feature cards */
 .quals{padding:80px 0;background:var(--white)}
-.quals-header{max-width:640px;margin:0 auto 44px;text-align:center}
-.quals-header h2{font-size:clamp(26px,3.2vw,36px);color:var(--head-blue);font-weight:700;letter-spacing:0;margin-bottom:10px}
-.quals-header p{color:var(--ink)}
-.quals-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-.qual{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 10px}
-.qual svg{width:40px;height:40px;color:var(--head-blue);margin-bottom:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.qual h3{font-size:17px;color:var(--head-blue);font-weight:700;margin-bottom:6px}
-.qual p{font-size:15px;color:var(--ink);max-width:210px}
+.quals-header{max-width:660px;margin:0 auto 48px;text-align:center}
+.quals-header h2{font-size:clamp(28px,3.4vw,38px);color:var(--head-blue);font-weight:800;letter-spacing:0;margin-bottom:12px}
+.quals-sub{font-size:18px;color:var(--ink);margin-bottom:6px}
+.quals-support{font-size:15px;color:var(--muted)}
+.quals-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:stretch}
+.qual{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+  padding:28px 24px;
+  background:#f4f7fb;
+  border-radius:16px;
+  border:1px solid rgba(10,36,85,.06);
+  height:100%;
+  transition:transform .22s ease,background-color .22s ease,box-shadow .22s ease;
+}
+.qual:hover{
+  transform:translateY(-4px);
+  background:#edf3fc;
+  box-shadow:0 12px 28px rgba(10,36,85,.08);
+}
+.qual-icon{
+  width:52px;
+  height:52px;
+  border-radius:14px;
+  background:#e3edfb;
+  color:var(--navy);
+  display:grid;
+  place-items:center;
+  margin-bottom:18px;
+  flex:none;
+}
+.qual-icon svg{
+  width:24px;
+  height:24px;
+  stroke:currentColor;
+  stroke-width:2;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.qual h3{font-size:18px;color:var(--navy);font-weight:700;margin-bottom:10px;line-height:1.3}
+.qual p{font-size:15px;color:var(--muted);line-height:1.6;margin-bottom:8px;max-width:none}
+.qual p:last-child{margin-bottom:0}
 
 /* Footer */
 .site-footer{background:var(--navy-2);color:#c5d5f2;padding:60px 0 30px;font-size:15px}
@@ -346,7 +383,7 @@ a{color:inherit;text-decoration:none}
 @media(max-width:1000px){
   .feature .wrap{gap:40px}
   .card-grid .wrap{grid-template-columns:repeat(2,1fr)}
-  .quals-grid{grid-template-columns:repeat(2,1fr)}
+  .quals-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
   .footer-main{grid-template-columns:1fr 1fr 1fr}
 }
 @media(max-width:900px){
@@ -368,8 +405,13 @@ a{color:inherit;text-decoration:none}
   .photo-card h2{padding:16px 18px;font-size:18px;white-space:normal}
 }
 @media(max-width:600px){
-  .quals-grid{grid-template-columns:1fr}
   .footer-main{grid-template-columns:1fr 1fr}
+}
+@media(max-width:540px){
+  .quals{padding:64px 0}
+  .quals-header{margin-bottom:36px}
+  .quals-grid{grid-template-columns:1fr;gap:16px}
+  .qual{padding:24px 20px}
 }
 </style>
 </head>
@@ -514,28 +556,54 @@ a{color:inherit;text-decoration:none}
   <section class="quals">
     <div class="wrap">
       <div class="quals-header">
-        <h2>Why DD&amp;R</h2>
-        <p>We keep things simple, fair and useful.</p>
+        <h2>Why DD&amp;R?</h2>
+        <p class="quals-sub">We keep things simple, fair and useful.</p>
+        <p class="quals-support">A straightforward approach. Work you can rely on.</p>
       </div>
       <div class="quals-grid">
         <div class="qual">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div class="qual-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z"/>
+              <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>
+            </svg>
+          </div>
           <h3>Responsive</h3>
           <p>We value your time</p>
           <p>We communicate clearly, respond promptly and work within agreed timelines to keep every project moving.</p>
         </div>
         <div class="qual">
-          <svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V4h7l10 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+          <div class="qual-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+              <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/>
+              <path d="M12 18V6"/>
+            </svg>
+          </div>
           <h3>Fair and Transparent</h3>
           <p>We offer reasonable pricing, clear expectations and practical arrangements that respect our clients' budgets.</p>
         </div>
         <div class="qual">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+          <div class="qual-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+              <path d="M9 18h6"/>
+              <path d="M10 22h4"/>
+            </svg>
+          </div>
           <h3>Practical and Results-Driven</h3>
           <p>Whether it's research, technology or education, we focus on solutions that address real needs and deliver usable results.</p>
         </div>
         <div class="qual">
-          <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg>
+          <div class="qual-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
+              <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/>
+              <path d="m21 3 1 11h-2"/>
+              <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
+              <path d="M3 4h8"/>
+            </svg>
+          </div>
           <h3>Built Around Your Needs</h3>
           <p>Your objectives shape our approach.</p>
           <p>We understand that every school, researcher, NGO and business has different priorities. We adapt our services to the work that needs to be done.</p>
